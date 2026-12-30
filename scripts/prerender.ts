@@ -55,3 +55,13 @@ for (const [relativePath, data] of Object.entries(apiPayloads)) {
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   fs.writeFileSync(fullPath, JSON.stringify(data, null, 2), "utf8");
 }
+
+const base = "https://gcp.kineticgain.com";
+fs.writeFileSync(path.join(outputDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`, "utf8");
+fs.writeFileSync(
+  path.join(outputDir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages)
+    .map((file) => `  <url><loc>${base}/${file.replace(/\\/g, "/").replace(/index\.html$/, "")}</loc></url>`)
+    .join("\n")}\n</urlset>\n`,
+  "utf8"
+);
