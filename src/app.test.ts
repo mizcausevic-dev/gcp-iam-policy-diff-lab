@@ -24,3 +24,21 @@ describe("app", () => {
     expect(sample.body.sample.snapshots).toHaveLength(2);
   });
 });
+
+describe("app routes", () => {
+  test("serves every page and api route", async () => {
+    for (const route of [
+      "/policy-lane",
+      "/binding-risks",
+      "/drift-posture",
+      "/verification",
+      "/api/policy-lane",
+      "/api/binding-risks",
+      "/api/drift-posture",
+      "/api/verification"
+    ]) {
+      const response = await request(app).get(route);
+      expect(response.status, route).toBe(200);
+    }
+  });
+});

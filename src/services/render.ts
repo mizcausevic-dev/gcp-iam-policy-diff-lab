@@ -25,6 +25,9 @@ function layout(title: string, active: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
+    <meta name="description" content="Operator surface for GCP IAM policy drift posture. Reads policy snapshot and binding diff JSON exports and surfaces public bindings, privileged roles, stale baselines, org-policy mismatches, and remediation sequencing." />
+    <link rel="canonical" href="https://gcp.kineticgain.com${active === "/" ? "/" : `${active}/`}" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e2e8f0'/%3E%3C/svg%3E" />
     <style>
       :root{
         --bg:#070a0f; --panel:#0b1220; --panel2:#0a1426;
@@ -144,6 +147,8 @@ function layout(title: string, active: string, body: string) {
       .ttbl tbody tr:hover{background:rgba(55,255,139,.03)}
       .ttbl td, .ttbl td *{color:var(--muted)}
       .ttbl b{color:var(--text)}
+      /* stack table cells on narrow screens: no sideways page scroll */
+      @media (max-width:1100px){.ttbl, .ttbl tbody, .ttbl tr, .ttbl td{display:block; width:100%} .ttbl thead{position:absolute; left:-10000px} .ttbl td{overflow-wrap:anywhere; padding:6px 14px} .ttbl tr{padding:8px 0; border-bottom:1px solid var(--line2)}}
       .st{font-family:var(--mono); font-size:10px; padding:4px 9px; border-radius:6px; letter-spacing:.1em; text-transform:uppercase; border:1px solid currentColor; display:inline-block}
       .st.red{color:var(--bad)} .st.yellow{color:var(--warn)} .st.green{color:var(--good)} .st.info{color:var(--bert2)}
       .board{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
@@ -183,7 +188,6 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Wave 12 · Multi-Cloud Security &amp; Cost Operations</span>
             <span class="meta-chip">GCP / IAM / Policy Diff proof</span>
             <span class="meta-chip">Synthetic snapshots + binding drift exports</span>
           </div>
@@ -195,16 +199,16 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Who it is for</div>
             <p><strong>Enterprise GCP IAM and org-policy operations for platform, security, and compliance teams.</strong><br />Audit-safe visibility into public bindings, privileged role drift, and snapshot freshness without exposing cloud credentials.</p>
           </div>
           <div class="corr">
             <div class="lbl">Proof Layer</div>
-            <p><strong>Offline diff analyzer + CLI + dashboard surface.</strong><br />This repo includes a reusable analyzer that reads IAM snapshot diffs and turns them into guardrail, binding, and remediation packets.</p>
+            <p><strong>Offline diff analyzer + CLI + dashboard surface.</strong><br />The repository includes a reusable analyzer that reads IAM snapshot diffs and turns them into guardrail, binding, and remediation packets.</p>
           </div>
           <div class="corr">
-            <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>AWS / GCP / Azure</strong> should see real cloud-ops work: public bindings, privileged-role drift, org-policy posture, and operator-grade cleanup proof.</p>
+            <div class="lbl">Next step</div>
+            <p><a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a> · <a href="https://github.com/mizcausevic-dev/gcp-iam-policy-diff-lab">Source on GitHub</a></p>
           </div>
         </aside>
       </div>
@@ -242,11 +246,10 @@ export function renderOverview() {
         </div>
       </section>
       <section class="section">
-        <div class="sh"><h2>Why operators care</h2><div class="note">gcp drift · guardrails · recruiter signal</div></div>
+        <div class="sh"><h2>Why operators care</h2><div class="note">gcp drift · guardrails</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">guardrails first</div><div class="src-tit">Clear public and privileged bindings</div><p>${metrics.recommendation}</p></div>
           <div class="src"><div class="src-name">diff evidence</div><div class="src-tit">Turn snapshots into operator proof</div><p>Every lane stays tied to owner, role drift, inheritance scope, and the next concrete remediation move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show real GCP admin depth</div><p>This is real GCP IAM and org-policy drift proof, not generic cloud copy.</p></div>
         </div>
       </section>`
   );
@@ -358,10 +361,11 @@ export function renderVerification() {
     "/verification",
     `<section class="section">
         <div class="sh"><h2>Verification</h2><div class="note">operator-safe claims only</div></div>
+        <p>This surface is built to stay honest about offline exports, synthetic sample data, and real GCP IAM guardrail posture.</p>
         <div class="stack">
           ${verification()
             .map(
-              (item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div><p>This surface is built to stay honest about offline exports, synthetic sample data, and real GCP IAM guardrail posture.</p></div>`
+              (item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div></div>`
             )
             .join("")}
         </div>
@@ -377,8 +381,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/policy-lane</code>, <code>/binding-risks</code>, <code>/drift-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/policy-lane</code>, <code>/api/binding-risks</code>, <code>/api/drift-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline policy diff analysis</div><p><code>npx gcp-iam-policy-diff fixtures/gcp-policy-diff-clean.json --format summary</code> renders the same drift posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>Static JSON snapshots of the synthetic sample data: <a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/policy-lane.json"><code>/api/policy-lane.json</code></a>, <a href="/api/binding-risks.json"><code>/api/binding-risks.json</code></a>, <a href="/api/drift-posture.json"><code>/api/drift-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline policy diff analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/gcp-iam-policy-diff-lab.git</code>, then <code>cd gcp-iam-policy-diff-lab</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/gcp-policy-diff-clean.json --format summary</code>. It renders the same drift posture the dashboard exposes.</p></div>
         </div>
       </section>`
   );
