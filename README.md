@@ -52,8 +52,14 @@ This repo demonstrates the GCP identity-and-guardrail control-plane primitive fo
 
 ## CLI
 
+The package is not on npm. Clone the repository and run the CLI from the build:
+
 ```powershell
-npx gcp-iam-policy-diff fixtures/gcp-policy-diff.json `
+git clone https://github.com/mizcausevic-dev/gcp-iam-policy-diff-lab.git
+cd gcp-iam-policy-diff-lab
+npm ci
+npm run build
+node dist/cli.js fixtures/gcp-policy-diff.json `
     --format json|markdown|summary `
     --now 2026-05-30T00:00:00Z `
     --stale-diff-after-hours 24 `
