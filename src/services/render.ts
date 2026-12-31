@@ -177,7 +177,7 @@ function layout(title: string, active: string, body: string) {
   </head>
   <body>
     <div class="grid-bg"></div>
-    <div class="wrap">
+    <main class="wrap">
       <div class="topbar">
         <div class="left">Kinetic Gain · GCP IAM Policy Diff Lab</div>
         <div class="right">
@@ -217,7 +217,7 @@ function layout(title: string, active: string, body: string) {
         <div>gcp-iam-policy-diff-lab · synthetic sample data only</div>
         <div>routes: / · /policy-lane · /binding-risks · /drift-posture · /verification · /docs</div>
       </div>
-    </div>
+    </main>
   </body>
 </html>`;
 }
