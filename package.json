@@ -1,7 +1,7 @@
 {
   "name": "gcp-iam-policy-diff-lab",
   "version": "0.1.0",
-  "description": "Operator surface for GCP IAM policy drift posture. Reads policy snapshot and binding diff JSON exports and surfaces public bindings, privileged roles, stale baselines, org-policy mismatches, and remediation sequencing. Library + CLI.",
+  "description": "Operator surface for GCP IAM policy drift: public bindings, privileged roles, stale baselines, org-policy mismatches and remediation order, from snapshot and diff exports. Library + CLI.",
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "author": "mizcausevic-dev",
