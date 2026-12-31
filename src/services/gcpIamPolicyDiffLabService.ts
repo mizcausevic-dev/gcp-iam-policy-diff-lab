@@ -80,8 +80,7 @@ export function verification() {
     "The dashboard is backed by a real offline diff analyzer and CLI, not static copy alone.",
     "Snapshots and binding diffs are synthetic sample data only; no live Google Cloud credentials, project IDs, or tenant secrets are published.",
     "The control plane keeps public bindings, privileged roles, org-policy drift, and snapshot freshness visible for GCP platform and security stakeholders.",
-    "This surface demonstrates GCP IAM policy diff and guardrail operations, not a generic cloud keyword project.",
-    "It complements Azure/Microsoft and AWS admin proof with a concrete Google Cloud IAM drift lane."
+    "This surface covers GCP IAM policy diff and guardrail operations."
   ];
 }
 

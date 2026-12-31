@@ -68,7 +68,7 @@ export const samplePolicyDiffPayload: PolicyDiffExport = {
       scope: "PROJECT",
       status: "CHANGED",
       role: "roles/editor",
-      member: "group:ops-contractors@kineticgain.com",
+      member: "group:ops-contractors@example.com",
       changeWindowHours: 18,
       isPrivileged: true,
       violatesOrgPolicy: true,

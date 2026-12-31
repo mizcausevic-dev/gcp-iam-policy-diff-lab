@@ -25,7 +25,7 @@ function layout(title: string, active: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
-    <meta name="description" content="Operator surface for GCP IAM policy drift posture. Reads policy snapshot and binding diff JSON exports and surfaces public bindings, privileged roles, stale baselines, org-policy mismatches, and remediation sequencing." />
+    <meta name="description" content="Operator surface for GCP IAM policy drift: public bindings, privileged roles, stale baselines, org-policy mismatches and remediation order, from snapshot and diff exports." />
     <link rel="canonical" href="https://gcp.kineticgain.com${active === "/" ? "/" : `${active}/`}" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e2e8f0'/%3E%3C/svg%3E" />
     <style>
@@ -188,11 +188,11 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">GCP / IAM / Policy Diff proof</span>
+            <span class="meta-chip">GCP / IAM / Policy Diff</span>
             <span class="meta-chip">Synthetic snapshots + binding drift exports</span>
           </div>
           <h1>GCP IAM bindings, org-policy drift, and snapshot freshness that stay operator-readable.</h1>
-          <p>This control plane turns raw Google Cloud IAM snapshots into a buyer-readable drift surface: public bindings, privileged roles, org-policy mismatches, stale baselines, and the remediation packet needed before audits, launches, or partner access windows drift.</p>
+          <p>This control plane turns raw Google Cloud IAM snapshots into a readable drift surface: public bindings, privileged roles, org-policy mismatches, stale baselines, and the remediation packet needed before audits, launches, or partner access windows drift.</p>
           <div class="navrow">
             ${nav.map((link) => `<a class="navchip${active === link.href ? " active" : ""}" href="${link.href}">${link.label}</a>`).join("")}
           </div>
@@ -249,7 +249,7 @@ export function renderOverview() {
         <div class="sh"><h2>Why operators care</h2><div class="note">gcp drift · guardrails</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">guardrails first</div><div class="src-tit">Clear public and privileged bindings</div><p>${metrics.recommendation}</p></div>
-          <div class="src"><div class="src-name">diff evidence</div><div class="src-tit">Turn snapshots into operator proof</div><p>Every lane stays tied to owner, role drift, inheritance scope, and the next concrete remediation move.</p></div>
+          <div class="src"><div class="src-name">diff evidence</div><div class="src-tit">Turn snapshots into operator evidence</div><p>Every lane stays tied to owner, role drift, inheritance scope, and the next concrete remediation move.</p></div>
         </div>
       </section>`
   );
@@ -382,7 +382,7 @@ export function renderDocs() {
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/policy-lane</code>, <code>/binding-risks</code>, <code>/drift-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
           <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>Static JSON snapshots of the synthetic sample data: <a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/policy-lane.json"><code>/api/policy-lane.json</code></a>, <a href="/api/binding-risks.json"><code>/api/binding-risks.json</code></a>, <a href="/api/drift-posture.json"><code>/api/drift-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>.</p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline policy diff analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/gcp-iam-policy-diff-lab.git</code>, then <code>cd gcp-iam-policy-diff-lab</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/gcp-policy-diff-clean.json --format summary</code>. It renders the same drift posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline policy diff analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/gcp-iam-policy-diff-lab.git</code>, then <code>cd gcp-iam-policy-diff-lab</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/gcp-policy-diff.json --format summary</code>. It renders the same drift posture the dashboard exposes.</p></div>
         </div>
       </section>`
   );
