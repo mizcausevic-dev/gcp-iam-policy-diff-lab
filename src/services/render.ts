@@ -361,10 +361,11 @@ export function renderVerification() {
     "/verification",
     `<section class="section">
         <div class="sh"><h2>Verification</h2><div class="note">operator-safe claims only</div></div>
+        <p>This surface is built to stay honest about offline exports, synthetic sample data, and real GCP IAM guardrail posture.</p>
         <div class="stack">
           ${verification()
             .map(
-              (item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div><p>This surface is built to stay honest about offline exports, synthetic sample data, and real GCP IAM guardrail posture.</p></div>`
+              (item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div></div>`
             )
             .join("")}
         </div>
@@ -380,8 +381,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/policy-lane</code>, <code>/binding-risks</code>, <code>/drift-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/policy-lane</code>, <code>/api/binding-risks</code>, <code>/api/drift-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline policy diff analysis</div><p><code>npx gcp-iam-policy-diff fixtures/gcp-policy-diff-clean.json --format summary</code> renders the same drift posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>Static JSON snapshots of the synthetic sample data: <a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a>, <a href="/api/policy-lane.json"><code>/api/policy-lane.json</code></a>, <a href="/api/binding-risks.json"><code>/api/binding-risks.json</code></a>, <a href="/api/drift-posture.json"><code>/api/drift-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline policy diff analysis</div><p>The package is not on npm. Run it from the source: <code>git clone https://github.com/mizcausevic-dev/gcp-iam-policy-diff-lab.git</code>, then <code>cd gcp-iam-policy-diff-lab</code>, <code>npm ci</code>, <code>npm run build</code> and <code>node dist/cli.js fixtures/gcp-policy-diff-clean.json --format summary</code>. It renders the same drift posture the dashboard exposes.</p></div>
         </div>
       </section>`
   );
